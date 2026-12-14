@@ -1,0 +1,540 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeDay · AP CSA 每日一练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#20243c;font:15px/1.7 "Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #e5e6ef}nav,main{width:min(1140px,94%);margin:auto}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{height:76px}strong{font:800 23px Arial;margin-right:40px;letter-spacing:-1px}strong i,.avatar{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#5948da;color:white;font:700 17px monospace;margin-right:8px}.avatar{margin-left:auto;background:#ece9ff;color:#5744ce;border-radius:50%}button,select,input{font:inherit;color:inherit;padding:9px 16px;border:1px solid #dddfea;border-radius:10px;background:white;cursor:pointer}button:hover,button.active{color:#5945db;background:#efedff;border-color:#dcd6ff}nav button{border:0;font-weight:600}.primary,.primary:hover{background:#5947da;color:white;border-color:transparent}main{padding:34px 0}h1,h2,h3,p{margin:0 0 14px}h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}small,.muted{color:#747990;font-size:13px}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 305px;gap:22px;margin-top:18px}section{background:white;border:1px solid #e4e5ee;border-radius:18px;padding:24px;margin-bottom:18px;min-width:0;box-shadow:0 4px 14px #20243c04}.hero{background:linear-gradient(125deg,#5143cc,#8065f1);color:white;position:relative;overflow:hidden}.hero:after{content:'{ }';font:bold 94px monospace;position:absolute;right:12px;top:-12px;transform:rotate(14deg);color:#ffffff25}.week{display:flex;justify-content:space-between;text-align:center;margin-top:20px;font-size:12px}.week b{display:block;border-radius:50%;width:30px;line-height:30px;margin-top:6px;background:#ffffff20}.week .today{background:white;color:#5744ce}.tag{display:inline-block;background:#eeebff;color:#5947cc;border-radius:7px;padding:3px 10px;font:bold 13px/1.7 Arial;margin-bottom:14px}pre,textarea{font:15px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#f5f6fb;padding:16px;border-radius:10px}.editor{background:#202339;border-radius:13px;overflow:hidden;margin:14px 0}.bar{background:#2b2f49;padding:10px 18px;color:#d4d7eb;font:14px monospace}textarea{display:block;width:100%;resize:vertical;min-height:224px;background:transparent;color:#edf1ff;border:none;padding:18px;tab-size:4}.choice{display:block;width:100%;text-align:left;margin:10px 0}hr{border:none;border-top:1px solid #ececf3;margin:18px 0}progress{width:100%;height:8px;accent-color:#6553de;margin-bottom:14px}aside button{width:100%;margin-top:12px}#feedback{white-space:pre-wrap}input{max-width:100%}select{max-width:100%}@media(max-width:850px){.grid{grid-template-columns:100%}nav{height:auto;padding:12px 0;gap:2px}strong{width:100%;margin:0 0 8px}.avatar{display:none}button,select{padding:8px 10px}section{padding:16px}}
+.grade{white-space:normal;overflow-wrap:anywhere;margin:20px 0;padding:18px;border-radius:14px;background:#f5f5ff;border:1px solid #e1dffa}.grade h3,.grade p{margin:0}.grade b{color:#5340ca}.grade .spread b{font-size:22px}.grade h4{margin:16px 0 4px}.grade pre,.rubric>div{background:white}.grade p{white-space:pre-wrap}.rubric>div{display:grid;grid-template-columns:1fr auto;padding:12px 15px;border-radius:10px;margin-top:10px}.rubric strong{font-family:inherit;font-weight:600;font-size:15px;letter-spacing:0;margin:0}.rubric p{grid-column:1/-1;color:#565c75}.grade details{margin-top:16px;color:#565c75}summary{cursor:pointer}
+.metrics,.homegrid,.formats,.trend{display:grid;gap:18px}.metrics{grid-template-columns:repeat(4,1fr);margin:12px 0 18px}.metrics section,.homegrid section{margin:0}.metrics b{display:block;font:700 32px/1.35 Arial;margin-top:6px}.metrics section:first-child b{color:#5947da}.homegrid{grid-template-columns:2fr 3fr}.homegrid section{min-width:0}.setup{background:linear-gradient(135deg,#edeaff,#fafaff);border-color:#dbd5ff}.setup h2{margin:4px 0 16px}.setup fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}.formats{grid-template-columns:1fr 1fr;gap:8px}.setup select,.setup>button{display:block;width:100%;margin-top:7px}.setup .primary{margin:20px 0 6px;font-weight:bold}.formats button{padding:10px 2px}.formats button[aria-pressed=true]{color:#5038cc;border-color:#6754da;background:#f7f5ff;font-weight:bold}.setup legend{margin-bottom:6px}.trend{grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:18px 0}.track{height:170px;width:min(30px,75%);margin:8px auto;background:#f6f6fc;border-radius:6px;overflow:hidden}.track,.track>div{display:flex;flex-direction:column;justify-content:flex-end}.track>div{background:#cec7ff;border-radius:6px 6px 0 0}.track>div>div{background:#6654da}.legend:before,.legend span:before{content:'';display:inline-block;background:#6654da;width:10px;height:10px;border-radius:3px;margin-right:6px}.legend span:before{background:#cec7ff}.question{line-height:1.8;overflow-wrap:anywhere;font:16px/1.8 Arial,sans-serif}.question p,.part,.choice{white-space:pre-wrap}.question code{background:#eeedfc;color:#513bc2;padding:2px 4px;border-radius:4px}.source{margin:18px 0;border:1px solid #e0e4f0;border-radius:12px;overflow:hidden}.source>div{background:#edf0f9;padding:7px 16px;color:#515c81;font-size:13px}.source pre{margin:0;border-radius:0;background:#f8f9fe;tab-size:4}.part{display:flex;align-items:baseline;gap:12px;background:#f5f4ff;border-left:3px solid #6654da;padding:12px 16px;margin:10px 0}
+.part>b{flex:none;white-space:nowrap;overflow-wrap:normal}
+.advice{margin:14px 0 18px;padding:14px 18px;background:#fff7e8;border:1px solid #f3e3bb;border-left:3px solid #e8a23d;border-radius:12px}
+.advice h4{margin:0 0 6px;color:#8a5b00;font-size:14px}
+.advice p{margin:0;line-height:1.75}.part>b{color:#5744ce}.editor textarea{min-height:320px}button:disabled{opacity:.6;cursor:wait}
+@media(max-width:800px){.metrics{grid-template-columns:1fr 1fr;gap:10px}.homegrid{grid-template-columns:1fr}.metrics section{padding:15px}.trend small{font-size:11px}.track{height:110px}.homegrid section{padding:16px}}
+.tip{margin:12px 0 18px;padding:16px 18px;background:#faf9ff;border:1px solid #e4e0fb;border-left:3px solid #6654da;border-radius:12px;line-height:1.75}
+.tip h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 10px;font-size:14px}
+.tip h4 b{flex:0 0 auto;background:#eeebff;color:#5947cc;border-radius:6px;padding:2px 9px;font-size:12.5px;letter-spacing:.5px}
+.tip h4 span{color:#20243c;font-size:16px;font-weight:700}
+.tip p,.tip li{margin:8px 0}
+.tip ol,.tip ul{margin:8px 0;padding-left:24px}
+.tip li{padding-left:2px}
+.tip li::marker{color:#6654da;font-weight:700}
+.tip code{background:#eeeafd;color:#513bc2;padding:1px 5px;border-radius:4px;font:13.5px Consolas,monospace;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#20243c99;z-index:60}
+.modal .sheet{width:min(560px,100%);max-height:88vh;overflow:auto;background:white;border-radius:18px;padding:22px 24px;box-shadow:0 20px 60px #20243c40}
+.modal .steps{margin:10px 0 16px;padding-left:22px;display:grid;gap:7px;font-size:13.5px}
+.modal .steps li::marker{color:#6654da;font-weight:700}
+.modal code{background:#eeeafd;color:#513bc2;padding:1px 5px;border-radius:4px;font:12.5px Consolas,monospace}
+</style>
+<header><nav><strong><i>&lt;/&gt;</i>CodeDay</strong><button onclick="page(3)">首页</button><button onclick="page(1)">答题历史</button><button onclick="page(2)">错题分析</button><span class="avatar">AP</span></nav></header><main id="app"></main>
+<script>
+const units=['对象与方法','分支与循环','类的创建','数据集合'],api=/*available*/false,$=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),localHost='127.0.0.1:3131',bridged=()=>!!document.documentElement?.dataset?.gemini
+const date=new Date(),day=d=>d.toLocaleDateString('sv-SE'),today=day(date),seed=Math.floor(Date.parse(today)/86400000)
+const topics=[[0, "字符串截取"], [0, "数值运算"], [1, "循环累加"], [1, "布尔表达式"], [2, "实例变量"], [2, "构造器"], [3, "一维数组"], [3, "ArrayList"], [3, "二维数组"]]
+let log=[]
+let mode=-1,m=0,n=0,i,u,label,title,task,sig,body,tip,code,opts,answer,draft,feedback='',done=false,scene=''
+function start(t=mode,f=m,j=0){
+ return backgroundGem(0,null,t,f,j)
+}
+function side(){
+let bad=log.filter(x=>x.ok===false)
+return `<aside><section class="hero">今日已完成<h1>${log.filter(x=>x.day===today).length} 题</h1><div class="week">${Array.from('一二三四五六日',(x,i)=>{let d=new Date(date);d.setDate(d.getDate()-(d.getDay()+6)%7+i);return '<div>'+x+'<b class="'+(day(d)===today?'today':'')+'">'+(log.some(h=>h.day===day(d))?'✓':d.getDate())+'</b></div>'}).join('')}</div></section><section><h3>单元正确率</h3>${units.map((x,j)=>{let l=log.filter(h=>h.ok!==null&&h.u===j),v=l.length?Math.round(l.filter(h=>h.ok).length*100/l.length):0;return '<div class="row spread">'+x+'<small>'+(l.length?v+'%':'暂无记录')+'</small></div><progress max="100" value="'+v+'"></progress>'}).join('')}<hr><h3>薄弱项强化</h3>${topics.map((x,j)=>[bad.filter(h=>h.i===j).length,j]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(([c,j])=>'<button onclick="start('+j+',m,n+1)">'+topics[j][1]+' · 错 '+c+' 次 →</button>').join('')||'<small>根据已保存的错题推荐专项练习。</small>'}</section></aside>`
+}
+let homeMode=-1,homeType=0
+function dashboard(){
+ const now=new Date()
+ const days=Array.from({length:7},(_,j)=>{
+  const d=new Date(now);d.setDate(d.getDate()+j-6)
+  const rows=log.filter(h=>h.day===day(d))
+  return {name:j===6?'今天':(d.getMonth()+1)+'/'+d.getDate(),total:rows.length,correct:rows.filter(h=>h.ok).length}
+ })
+ const peak=Math.max(1,...days.map(x=>x.total))
+ const scored=log.filter(h=>typeof h.ok==='boolean')
+ const right=scored.filter(h=>h.ok).length
+ const rate=scored.length?Math.round(right/scored.length*100)+'%':'—'
+ const metrics=[['今日完成',days[6].total],['累计答题',log.length],['累计正确率',rate],['累计错题',scored.length-right]]
+ const mistakes=topics.map(([v,name],j)=>({j,name,count:log.filter(h=>h.i===j&&h.ok===false).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count)
+ return `<div class="row spread"><h1>学习概览</h1><small>AP Computer Science A　/　${day(now)}</small></div>
+ ${extNotice()}
+ <div class="metrics">${metrics.map(([name,value])=>'<section><small>'+name+'</small><b>'+value+'</b></section>').join('')}</div>
+ <div class="homegrid"><section class="setup"><small>AP CSA　 /　 DAILY PRACTICE</small><h2>每日一练</h2>
+ <fieldset><legend>选择题型</legend><div class="formats">${['FRQ 编程题','MCQ 选择题'].map((x,f)=>`<button aria-pressed="${homeType===f}" onclick="homeType=${f};page(3)">${x}</button>`).join('')}</div></fieldset>
+ <label>选择考点<select onchange="homeMode=+this.value"><option value="-1">综合练习</option>${units.map((name,v)=>'<optgroup label="Unit '+(v+1)+' · '+name+'">'+topics.map(([w,y],j)=>w===v?'<option value="'+j+'" '+(homeMode===j?'selected':'')+'>'+y+'</option>':'').join('')+'</optgroup>').join('')}</select></label>
+ <button class="primary" id="begin" onclick="start(homeMode,homeType,0)">开始每日一练 →</button>
+ ${title?'<button onclick="page(0)">返回当前练习</button>':''}
+ <small role="status" id="backgroundStatus">${pendingGem?'Gemini 处理中…':'开始后由 Gemini 生成题目'}</small></section>
+ <section><div class="row spread"><h3>近 7 天答题量</h3><small>共 ${days.reduce((sum,x)=>sum+x.total,0)} 题</small></div>
+ <div class="trend">${days.map(x=>`<div><b>${x.total}</b><div class="track"><div style="height:${100*x.total/peak}%"><div style="height:${100*x.correct/(x.total||1)}%"></div></div></div><small>${x.name}</small></div>`).join('')}</div>
+ <small class="legend">答对　<span>答错或待核对</span></small></section>
+ <section><h3>薄弱项强化</h3>${mistakes.map(x=>`<button class="choice" onclick="start(${x.j},homeType,0)">${x.name} · 错 ${x.count} 次 →</button>`).join('')||'<small>完成练习后，这里将按错题次数推荐专项练习。</small>'}</section>
+ <section><h3>单元正确率</h3>${units.map((name,v)=>{
+ const rows=scored.filter(h=>h.u===v),count=rows.filter(h=>h.ok).length
+ const pct=rows.length?Math.round(count/rows.length*100):0
+ return `<div class="row spread">0${v+1}　${name}<small>${rows.length?count+' / '+rows.length+'　'+pct+'%':'暂无记录'}</small></div><progress max="100" value="${pct}"></progress>`
+ }).join('')}</section></div>`
+}
+function formatJava(source){
+ const value=source.trim()
+ if(value.includes('\n'))return value
+ let depth=0,parens=0,line='',out=[]
+ function flush(){if(line.trim())out.push('    '.repeat(depth)+line.trim());line=''}
+ const tokens=value.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/.*|./g)||[]
+ for(const token of tokens){
+  if(token.startsWith('/*')){flush();out.push(token.split(/\s+\*\s+(?=[A-Z@])/).map((part,j)=>'    '.repeat(depth)+(j?' * ':'')+part).join('\n'));continue}
+  if(token==='(')parens++
+  if(token===')')parens--
+  if(token==='}'){flush();depth=Math.max(0,depth-1);line='}';flush();continue}
+  line+=token
+  if(token==='{'){flush();depth=Math.min(30,depth+1)}
+  if(token===';'&&!parens)flush()
+ }
+ flush()
+ return out.join('\n')
+}
+function tipView(value){
+ const text=String(value||'').replaceAll('\\n','\n').trim()
+ if(!text)return ''
+ const codefy=s=>s.replace(/(?<![\w>])([a-z][A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*|\(double\)|\(int\))(?![\w<])/g,'<code>$1</code>')
+ const inline=s=>{
+  const codes=[]
+  let out=esc(s).replace(/\x60([^\x60\n]+)\x60/g,(_,code)=>{codes.push(codefy(code));return '\u0000'+(codes.length-1)+'\u0000'})
+  out=out.replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(?<![\w>])([a-z][A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*|\(double\)|\(int\))(?![\w<])/g,'<code>$1</code>')
+  out=out.replace(/(?<![\w<.])(\d+(?:\.\d+)?(?:\s*[+\-*\/%]\s*\d+(?:\.\d+)?)+)(?![\w>])/g,'<code>$1</code>')
+  return out.replace(/\u0000(\d+)\u0000/g,(_,k)=>'<code>'+codes[k]+'</code>')
+ }
+ const lines=text
+  .replace(/\s+(?=(?:核心考点|考点|考察点|常见错因提示|常见错因|易错点|评分细则|解题思路|解析|思路)[：:])/g,'\n')
+  .replace(/\s+(?=\d{1,2}[.、)）]\s*[A-Za-z\u4e00-\u9fff(（])/g,'\n')
+  .replace(/\s+(?=[-–—•·*]\s+[A-Za-z\u4e00-\u9fff])/g,'\n')
+  .split('\n')
+ const heading=/^(核心考点|考点|考察点|常见错因提示|常见错因|易错点|评分细则|解题思路|解析|思路)[：:]\s*(.*)$/
+ const numbered=/^\d{1,2}[.、)）]\s*/
+ const bullet=/^[-–—•·*]\s+/
+ const rule=/^(?:-{3,}|\*{3,}|_{3,})$/
+ const mdhead=/^#{1,6}\s+/
+ let html='',open=[]
+ const closeTo=level=>{while(open.length>level)html+='</'+open.pop()+'>'}
+ const flush=()=>closeTo(0)
+ const ensure=(level,tag)=>{while(open.length>level)html+='</'+open.pop()+'>';if(open.length<level||open[open.length-1]!==tag){html+='<'+tag+'>';open.push(tag)}}
+ for(const raw of lines){
+  const line=raw.trim()
+  if(!line)continue
+  const level=(/^\s{2,}/.test(raw)&&open.length)?1:0
+  if(mdhead.test(line)){
+   flush()
+   const h=line.replace(mdhead,'').replace(/[：:]\s*$/,'')
+   html+='<h4><b>'+inline(h)+'</b></h4>'
+   continue
+  }
+  if(rule.test(line)){flush();html+='<hr>';continue}
+  const h=line
+  if(h.match(heading)){flush();const m=h.match(heading);html+='<h4><b>'+esc(m[1])+'</b>'+(m[2]?'<span>'+inline(m[2])+'</span>':'')+'</h4>'}
+  else if(numbered.test(h)){ensure(level,'ol');html+='<li>'+inline(h.replace(numbered,''))+'</li>'}
+  else if(bullet.test(h)){ensure(level,'ul');html+='<li>'+inline(h.replace(bullet,''))+'</li>'}
+  else{flush();html+='<p>'+inline(h)+'</p>'}
+ }
+ flush()
+ return '<div class="tip">'+html+'</div>'
+}
+function questionView(value){
+ let text=String(value).replaceAll('\\n','\n').trim()
+ const fence=String.fromCharCode(96).repeat(3)
+ if(!text.includes(fence)){
+  const start=text.search(/\b(?:public\s+)?(?:final\s+)?class\s+\w+\s*\{/)
+  const end=text.lastIndexOf('}')
+  if(start>=0&&end>start)text=text.slice(0,start)+fence+'java\n'+text.slice(start,end+1)+fence+text.slice(end+1)
+ }
+ const parts=text.split(fence)
+ const prose=t=>esc(t).replace(/\x60([^\x60\n]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+ return '<div class="question">'+parts.map((part,k)=>{
+  if(k%2)return '<div class="source"><div>Java · 参考代码</div><pre>'+esc(formatJava(part.replace(/^java\b/i,'')))+'</pre></div>'
+  return part.trim().split(/(?:\n\s*\n|\s+(?=\([a-h]\)\s+(?:Write|Complete|Implement|Determine|Explain|Calculate|Describe|Return)\b))/i).filter(Boolean).map(s=>{
+   const match=s.trim().match(/^\(([a-h])\)\s+([\s\S]+)/i)
+   return match?'<div class="part"><b>('+match[1]+')</b><div>'+prose(match[2])+'</div></div>':'<p>'+prose(s.trim())+'</p>'
+  }).join('')
+ }).join('')+'</div>'
+}
+function page(p){view=p;
+document.querySelectorAll('nav button').forEach((b,j)=>b.className=(p===3?0:p)===j?'active':'')
+if(p===3){$('app').innerHTML=dashboard();return}
+let list=log.filter(h=>p===1||h.ok===false),counts={}
+list.forEach(h=>counts[h.reason]=(counts[h.reason]||0)+1)
+$('app').innerHTML=`<div class="row spread"><h1>${['每日一练','答题历史','错题分析'][p]}</h1><small>AP Computer Science A　/　${today}</small></div><div class="grid"><div>${p?
+(p===2&&list.length?'<section><h3>错因分布</h3>'+Object.entries(counts).map(([x,c])=>esc(x)+' · '+c+' 次').join('　')+'</section>':'')+
+(list.map(h=>`<section><small>${esc(h.gradedAt||h.day)} · ${h.m?'MCQ':'FRQ'} · ${h.label}</small><h3>${h.auto?'Gemini · '+(parseGrade(h.feedback)?parseGrade(h.feedback).score+' / '+parseGrade(h.feedback).max+' 分 · ':''):''}${h.ok===null?'待核对':h.ok?'✓ 正确':'× '+esc(h.reason)}</h3><details><summary>查看作答与解析</summary>${questionView(h.question)}你的答案<pre>${esc(h.draft)}</pre>参考答案<pre>${esc(h.answer)}</pre>${tipView(h.tip)}${gradeView(h.feedback)}${(h.previous||[]).map(r=>'<details><summary>此前评分 · '+esc(r.time)+'</summary>'+gradeView(r.text)+'</details>').join('')}</details><button onclick="start(${h.i},${h.m},${h.n+1})">同考点再练 →</button></section>`).join('')||'<section>暂无记录</section>'):title?exercise():`<section><h2>每日练习</h2><p id="backgroundStatus" role="status">请选择练习或重新出题。</p><button class="primary" onclick="start()">Gemini出题</button></section>`}</div>${side()}</div>`
+}
+function exercise(){const graded=log.some(h=>h.id===attemptId&&h.draft===draft&&h.auto)
+return `<section><div class="row spread"><select aria-label="考点" onchange="start(+this.value);this.value=mode"><option value="-1">综合练习</option>${units.map((x,v)=>'<optgroup label="Unit '+(v+1)+' · '+x+'">'+topics.map(([w,y],j)=>v===w?'<option value="'+j+'" '+(mode===j?'selected':'')+'>'+y+'</option>':'').join('')+'</optgroup>').join('')}</select><div class="row"><button class="${m?'':'active'}" onclick="start(mode,0)">FRQ 编程题</button><button class="${m?'active':''}" onclick="start(mode,1)">MCQ 选择题</button></div></div><hr><span class="tag">Unit 0${u+1}　${label}</span><h2>${esc(title.startsWith('Gemini')?title:m?'代码阅读':title)}</h2>
+${m?questionView(code)+opts.map((v,j)=>`<button class="choice ${draft===String(v)?'active':''}" ${done?'disabled':''} onclick="feedback=String();draft=String(opts[${j}]);page(0)">${'ABCD'[j]}　${esc(v)}</button>`).join(''):`${questionView(task)}<div class="editor"><div class="bar">●　 Java</div><textarea aria-label="Java 答案" spellcheck="false" ${done?'readonly':''} oninput="draft=this.value;feedback='';$('feedback').textContent=''">${esc(draft)}</textarea></div>`}
+${gemPanel()}<div id="feedback">${gradeView(feedback)}</div>
+${graded?'<p class="tag">已自动保存至答题历史</p> <button onclick="resetAttempt();done=false;feedback=String();page(0)">修改作答</button> <button onclick="page(1)">查看历史</button> <button class="primary" onclick="backgroundGem(0,this)">下一题</button>':done?`<hr><h3>${m?(draft===answer?'回答正确':'回答错误'):'请对照参考实现自评'} · 参考答案</h3><pre>${esc(answer)}</pre>${tipView(tip)}<div class="row">${!m?'<button class="primary" onclick="save(true)">答对了</button>':''}${m&&draft===answer?'':`<select id="reason" aria-label="错因">${['概念不清','边界遗漏','语法错误','逻辑错误','审题疏忽','其他'].map(x=>'<option>'+x+'</option>').join('')}</select>`}<button onclick="save(!!m&&draft===answer)">${m&&draft===answer?'保存并继续':'记录错因并继续'}</button></div>`:''}</section>`
+}
+let attemptId,view=0
+function resetAttempt(){attemptId=Date.now()+'-'+Math.random()}
+function snapshot(){
+ return {id:attemptId,i,u,label,m,n,draft,scene,question:m?code+'\n'+opts.join(' / '):task,answer,tip,day:day(new Date())}
+}
+const historyDB='csa',historyStore='kv',historyKey='history'
+let historyDBPromise=null
+function openHistoryDB(){
+ if(historyDBPromise)return historyDBPromise
+ historyDBPromise=new Promise((resolve,reject)=>{
+  if(typeof indexedDB==='undefined')return reject(Error('IndexedDB 不可用'))
+  const req=indexedDB.open(historyDB,1)
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(historyStore))req.result.createObjectStore(historyStore)}
+  req.onsuccess=()=>resolve(req.result)
+  req.onerror=()=>reject(req.error||Error('IndexedDB 不可用'))
+ })
+ return historyDBPromise
+}
+async function historyGet(){
+ const db=await openHistoryDB()
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction(historyStore,'readonly').objectStore(historyStore).get(historyKey)
+  req.onsuccess=()=>resolve(req.result??null)
+  req.onerror=()=>reject(req.error||Error('读取历史失败'))
+ })
+}
+async function historyPut(value){
+ const db=await openHistoryDB()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(historyStore,'readwrite')
+  tx.objectStore(historyStore).put(value,historyKey)
+  tx.oncomplete=()=>resolve(true)
+  tx.onerror=()=>reject(tx.error||Error('写入历史失败'))
+  tx.onabort=()=>reject(tx.error||Error('写入历史失败'))
+ })
+}
+async function loadHistory(){
+ try{
+  const stored=await historyGet()
+  if(Array.isArray(stored))return stored
+  const legacy=JSON.parse(localStorage.csa||'[]')
+  if(Array.isArray(legacy)&&legacy.length){await historyPut(legacy);localStorage.removeItem('csa')}
+  return Array.isArray(legacy)?legacy:[]
+ }catch{
+  try{return JSON.parse(localStorage.csa||'[]')}catch{return []}
+ }
+}
+async function saveHistory(records){
+ try{await historyPut(records)}
+ catch{localStorage.csa=JSON.stringify(records)}
+}
+async function persist(h){
+ const records=log.slice()
+ const pos=records.findIndex(x=>x.id===h.id&&x.draft===h.draft)
+ if(pos>=0){
+  const old=records[pos]
+  const previous=old.previous||[]
+  if(old.auto&&h.auto&&old.feedback!==h.feedback)previous.unshift({time:old.gradedAt,text:old.feedback})
+  records[pos]={...old,...h,previous}
+ }
+ else records.unshift(h)
+ log.splice(0,log.length,...records)
+ await saveHistory(records)
+}
+async function save(ok,advance=start){
+ const h=snapshot()
+ try{
+  if(!log.some(x=>x.id===h.id&&x.draft===draft&&x.auto))await persist({...h,feedback,ok,reason:ok?'':$('reason').value})
+ }catch{alert('答题历史保存失败，请检查浏览器存储空间或站点数据权限。')}
+ return advance(mode,m,n+1)
+}
+function gradePrompt(){
+ return promptText()+'\n只输出一个合法 JSON 对象，不加 Markdown，不要追问。按实际题目设置评分点，选择题满分1。score 和 max 为数字，总分必须与逐项合计相符。评分和错因分析必须详细：每项说明引用作答证据并解释得分/扣分理由；analysis 详细展开错因与正确思路；example 给出具体反例与预期结果；fix 给出修正后的完整 Java 代码；advice 给出具体的强化练习建议。reason 使用上述主要错因之一，答对留空。格式：'+JSON.stringify({score:0,max:1,items:[{name:'评分点',score:0,max:1,note:'得分依据'}],reason:'概念不清',analysis:'错因分析或正确思路',example:'反例和预期结果',fix:'修正后的 Java 代码或正确选项',advice:'强化建议'})
+}
+function gradeJSON(text){
+ try{return parseLooseJSON(text)}catch{return null}
+}
+function parseGrade(text){
+ try{
+  const g=gradeJSON(text)
+  if(Array.isArray(g?.items)&&g.items.length&&g.items.every(x=>x&&Number.isFinite(x.score)&&x.max>0&&Number.isFinite(x.max)&&x.score>=0&&x.score<=x.max&&typeof x.name==='string')){
+   for(const k of ['score','max'])g[k]=Number(g.items.reduce((s,x)=>s+x[k],0).toFixed(3))
+   return g
+  }
+ }catch{}
+ const pair=text.match(/(?:作答得分|总分|得分|评分|^)[：:\s*]*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/)
+ return pair&&+pair[2]>0&&+pair[1]<=+pair[2]?{score:+pair[1],max:+pair[2]}:null
+}
+async function storeGrade(h,text){
+ const g=parseGrade(text)
+ const ok=h.m?h.draft===h.answer:g?g.score===g.max:null
+ const reason=ok===null?'待核对':ok?'':String(g?.reason||text.match(/概念不清|语法错误|审题疏忽|边界遗漏|逻辑错误/)?.[0]||'其他')
+ await persist({...h,feedback:text,auto:true,gradedAt:new Date().toLocaleString('zh-CN'),ok,reason})
+}
+function gradeView(text){
+ if(!text)return ''
+ const g=parseGrade(text)
+ const heading=g?'<b>'+g.score+' / '+g.max+' 分</b>':''
+ const block=(title,v,tag='p')=>v?'<h4>'+title+'</h4><'+tag+'>'+esc(v)+'</'+tag+'>':''
+ const raw='<pre>'+esc(text)+'</pre>'
+ return '<article class="grade"><div class="row spread"><h3>评分与错因分析</h3>'+heading+'</div>'+
+ (g?.items?'<div class="rubric">'+g.items.map(x=>'<div><strong>'+esc(x.name)+'</strong><b>'+x.score+' / '+x.max+'</b><p>'+esc(x.note||'')+'</p></div>').join('')+'</div>'+
+ block(g.score===g.max?'解题思路':'主要错因 · '+esc(g.reason||'其他'),g.analysis)+block('示例验证',g.example)+block('参考修正',g.fix,'pre')+(g.advice?'<div class="advice"><h4>强化建议</h4><p>'+esc(g.advice)+'</p></div>':'')+'<details><summary>查看原始回复</summary>'+raw+'</details>':raw)+'</article>'
+}
+if(typeof window!=='undefined')window.addEventListener('gem-ready',()=>{if(!extOutdated())closeSetupGuide();if(!pendingGem&&document.getElementById('backgroundStatus'))page(0)})
+let pendingGem
+const bridgeWaiting=new Map()
+function bridgeCall(prompt){
+ if(!bridged())return Promise.reject(Error('未检测到 CodeDay Gemini 扩展，请安装扩展并刷新页面。'))
+ return new Promise((resolve,reject)=>{
+  const id=crypto.randomUUID(),timer=setTimeout(()=>{bridgeWaiting.delete(id);reject(Error('扩展未响应（已等待 5.5 分钟），请检查 Gemini 页面是否仍在生成。'))},330000)
+  bridgeWaiting.set(id,{resolve,reject,timer})
+  window.postMessage({type:'csa-request',id,text:prompt},location.origin)
+ })
+}
+if(typeof window!=='undefined')window.addEventListener('message',e=>{
+ if(e.source!==window||e.origin!==location.origin||e.data?.type!=='csa-response')return
+ const w=bridgeWaiting.get(e.data.id)
+ if(!w)return
+ bridgeWaiting.delete(e.data.id);clearTimeout(w.timer)
+ const result=e.data.result
+ if(!result?.text)return w.reject(Error(result?.error||'没有收到回复'))
+ w.resolve(result.text)
+})
+async function gemText(prompt,transport){
+ if(transport==='extension')return bridgeCall(prompt)
+ const r=await fetch('/gemini',{method:'POST',headers:{'Content-Type':'text/plain'},body:prompt})
+ const text=await r.text()
+ if(!r.ok)throw Error(text||'后台不可用，请重启服务。')
+ return text
+}
+function sendGem(kind){backgroundGem(kind,undefined,mode,m,n+1,'extension')}
+
+async function backgroundGem(kind,nextButton,selected=mode,format=m,nextN=nextButton?n+1:n,transport=location.host===localHost?'server':'extension'){
+ if(pendingGem)return alert('已有任务正在运行。')
+ if(transport==='extension'&&extOutdated()){const el=$('backgroundStatus');if(el)el.textContent='扩展版本过低（'+(extVerGot()||'未知')+'，需 '+extVerNeed+'），请先更新扩展再出题或评分。';showSetupGuide();return}
+ if(transport==='extension'&&await siteStale()){
+  const el=$('backgroundStatus');if(el)el.textContent='检测到站点已更新，请刷新页面后再出题或评分。'
+  if(confirm('站点已发布新版本，需要刷新页面后才能继续。刷新会丢失当前未提交的作答，现在刷新吗？'))location.reload()
+  return
+ }
+ const target=selected<0?(seed+nextN)%topics.length:selected
+ if(!kind&&view!==0&&view!==3)page(0)
+ if(nextButton){nextButton.disabled=true;nextButton.textContent='Gemini 正在出题…'}
+ const el=$('backgroundStatus'),original=draft,submitted=snapshot()
+ pendingGem={kind}
+ const begin=$('begin')
+ if(begin){begin.disabled=true;begin.textContent='Gemini 正在出题…'}
+ el.textContent=(kind?'Gemini 正在评分并分析错因…':'Gemini 正在生成'+topics[target][1]+' '+(format?'MCQ':'FRQ')+'…')+(transport==='server'?' 如弹出登录窗口，请登录 Gemini 后关闭该窗口。':' 请保持 Gemini 标签页打开，可以切回本页等待。')
+ try{
+  let text
+  if(kind){
+   text=await gemText(gradePrompt(),transport)
+  }else if(format){
+   let ok=false
+   for(let attempt=1;attempt<=3&&!ok;attempt++){
+    el.textContent='Gemini 正在生成 MCQ…（第 '+attempt+'/3 次，生成后自动验算） 请保持 Gemini 标签页打开，可以切回本页等待。'
+    const t=await gemText(generatePrompt(target,true),transport)
+    let q=null
+    try{q=parseQuestion(t)}catch{}
+    const op=Array.isArray(q?.options)?q.options.map(x=>typeof x==='number'?String(x):x):null
+    const okStruct=q&&op&&op.length===4&&op.every(x=>x.trim())&&new Set(op.map(x=>x.trim())).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<=3
+    if(!okStruct)continue
+    el.textContent='Gemini 正在独立验算题目…（第 '+attempt+'/3 次）'
+    let v=null
+    try{v=parseLooseJSON(await gemText(verifyPrompt(q,op),transport))}catch{}
+    if(v&&v.agree===false)continue
+    text=t;ok=true
+   }
+   if(!ok)throw Error('连续 3 次生成的题目未通过自动验算（Gemini 独立作答与答案键不一致），请再点一次「Gemini出题」。')
+  }else{
+   text=await gemText(generatePrompt(target,format),transport)
+  }
+  if(kind){
+   if(!text.trim())throw Error('回复为空，未保存评分。')
+   if(/"items"\s*:/.test(text)&&!parseGrade(text))throw Error('Gemini 回复不完整或格式异常，未保存评分，请重试。')
+   const same=submitted.id===attemptId&&draft===original
+   if(same)feedback=text
+   try{await storeGrade(submitted,text)}catch{
+    if(same&&view===0)$('feedback').innerHTML=gradeView(text)
+    throw Error('浏览器存储不可用，评分未保存。请复制结果后重试。')
+   }
+   if(same)done=true
+   if(same||view!==0)page(view)
+   if(same&&view===0)$('feedback').scrollIntoView({block:'nearest'})
+  }else{
+   if(submitted.id!==attemptId||draft!==original)throw Error('作答已经改变，已保留当前练习。')
+   if(!importGem(target,nextN,format,selected,text))throw Error('Gemini 返回的题目格式不完整，请重试。')
+   document.querySelector?.('main')?.scrollIntoView({block:'start'})
+  }
+ }catch(e){
+  el.textContent='后台操作失败'
+  alert(e instanceof TypeError&&transport==='server'?'后台连接中断，请检查本地服务。':e.message)
+  }finally{
+  pendingGem=null
+  if(begin){begin.disabled=false;begin.textContent='开始每日一练 →'}
+  if(nextButton){nextButton.disabled=false;nextButton.textContent='下一题'}
+ }
+}
+const extBundle={"manifest.json":"ewogIm1hbmlmZXN0X3ZlcnNpb24iOjMsIm5hbWUiOiJDb2RlRGF5IEdlbWluaSIsInZlcnNpb24iOiIyLjEiLAogInBlcm1pc3Npb25zIjpbInNjcmlwdGluZyIsInN0b3JhZ2UiXSwKICJob3N0X3Blcm1pc3Npb25zIjpbImh0dHBzOi8vZ2VtaW5pLmdvb2dsZS5jb20vKiJdLAogImJhY2tncm91bmQiOnsic2VydmljZV93b3JrZXIiOiJ3b3JrZXIuanMifSwKICJjb250ZW50X3NjcmlwdHMiOlt7Im1hdGNoZXMiOlsiaHR0cDovLzEyNy4wLjAuMS8qIiwiaHR0cHM6Ly8zN3BpZTAwZ2l6aDdpODNkd25qLnRyYWVzaXRlLmNuLyoiXSwicnVuX2F0IjoiZG9jdW1lbnRfc3RhcnQiLCJqcyI6WyJicmlkZ2UuanMiXX1dCn0K","bridge.js":"Y29uc3Qgb3JpZ2lucz1bJ2h0dHA6Ly8xMjcuMC4wLjE6MzEzMScsJ2h0dHBzOi8vMzdwaWUwMGdpemg3aTgzZHduai50cmFlc2l0ZS5jbiddCmlmKG9yaWdpbnMuaW5jbHVkZXMobG9jYXRpb24ub3JpZ2luKSl7CiBjb25zdCByZWFkeT0oKT0+e2RvY3VtZW50LmRvY3VtZW50RWxlbWVudC5kYXRhc2V0LmdlbWluaT0ncmVhZHknO3RyeXtkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuZGF0YXNldC5nZW1pbmlWZXI9Y2hyb21lLnJ1bnRpbWUuZ2V0TWFuaWZlc3QoKS52ZXJzaW9ufWNhdGNoe307d2luZG93LmRpc3BhdGNoRXZlbnQobmV3IEV2ZW50KCdnZW0tcmVhZHknKSl9OyBpZihkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQpcmVhZHkoKTtlbHNlIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLHJlYWR5KQogd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLGFzeW5jIGU9PnsKICBpZihlLnNvdXJjZSE9PXdpbmRvd3x8ZS5vcmlnaW4hPT1sb2NhdGlvbi5vcmlnaW58fGUuZGF0YT8udHlwZSE9PSdjc2EtcmVxdWVzdCcpcmV0dXJuCiAgY29uc3Qge2lkLHRleHR9PWUuZGF0YQogIGxldCByZXN1bHQKICB0cnl7cmVzdWx0PWF3YWl0IGNocm9tZS5ydW50aW1lLnNlbmRNZXNzYWdlKHt0ZXh0fSl9Y2F0Y2h7cmVzdWx0PXtlcnJvcjon5omp5bGV6L+e5o6l5Lit5pat77yM6K+35Yi35paw6aG16Z2i44CCJ319CiAgd2luZG93LnBvc3RNZXNzYWdlKHt0eXBlOidjc2EtcmVzcG9uc2UnLGlkLHJlc3VsdH0sbG9jYXRpb24ub3JpZ2luKQogfSkKfQo=","worker.js":"bGV0IGJ1c3k9ZmFsc2UsYnVzeVNpbmNlPTAKY29uc3Qgb3JpZ2lucz1bJ2h0dHA6Ly8xMjcuMC4wLjE6MzEzMScsJ2h0dHBzOi8vMzdwaWUwMGdpemg3aTgzZHduai50cmFlc2l0ZS5jbiddCmFzeW5jIGZ1bmN0aW9uIGJpbmRpbmdzKCl7CiBjb25zdCBzdG9yZWQ9KGF3YWl0IGNocm9tZS5zdG9yYWdlLnNlc3Npb24uZ2V0KCdwcmFjdGljZScpKS5wcmFjdGljZQogcmV0dXJuIHN0b3JlZCYmdHlwZW9mIHN0b3JlZD09PSdvYmplY3QnJiYhc3RvcmVkLmlkP3N0b3JlZDp7fQp9CmNocm9tZS5ydW50aW1lLm9uTWVzc2FnZS5hZGRMaXN0ZW5lcigoe3RleHR9LHNlbmRlcixyZXBseSk9PnsKIGNvbnN0IHNvdXJjZVRhYklkPXNlbmRlci50YWI/LmlkCiBpZighb3JpZ2lucy5pbmNsdWRlcyhzZW5kZXIub3JpZ2luKXx8IU51bWJlci5pc0ludGVnZXIoc291cmNlVGFiSWQpfHx0eXBlb2YgdGV4dCE9PSdzdHJpbmcnfHwhdGV4dC50cmltKCkpcmV0dXJuCiBpZihidXN5JiZEYXRlLm5vdygpLWJ1c3lTaW5jZT4zNjAwMDApYnVzeT1mYWxzZQogaWYoYnVzeSl7cmVwbHkoe2Vycm9yOiflt7LmnInku7vliqHmraPlnKjov5vooYwnfSk7cmV0dXJufQogYnVzeT10cnVlO2J1c3lTaW5jZT1EYXRlLm5vdygpCiBydW4odGV4dCxzb3VyY2VUYWJJZCkudGhlbihyZXBseSxlPT5yZXBseSh7ZXJyb3I6ZS5tZXNzYWdlfSkpLmZpbmFsbHkoKCk9PntidXN5PWZhbHNlfSkKIHJldHVybiB0cnVlCn0pCmNocm9tZS50YWJzLm9uUmVtb3ZlZC5hZGRMaXN0ZW5lcihhc3luYyB0YWJJZD0+ewogY29uc3QgbWFwPWF3YWl0IGJpbmRpbmdzKCkKIGxldCBjaGFuZ2VkPWZhbHNlCiBmb3IoY29uc3QgW2tleSx2YWx1ZV0gb2YgT2JqZWN0LmVudHJpZXMobWFwKSl7CiAgaWYodmFsdWU/LmlkPT09dGFiSWR8fE51bWJlcihrZXkpPT09dGFiSWQpe2RlbGV0ZSBtYXBba2V5XTtjaGFuZ2VkPXRydWV9CiB9CiBpZihjaGFuZ2VkKWF3YWl0IGNocm9tZS5zdG9yYWdlLnNlc3Npb24uc2V0KHtwcmFjdGljZTptYXB9KQp9KQphc3luYyBmdW5jdGlvbiBydW4odGV4dCxzb3VyY2VUYWJJZCl7CiBjb25zdCBtYXA9YXdhaXQgYmluZGluZ3MoKQogY29uc3QgbWluZT1tYXBbc291cmNlVGFiSWRdCiBjb25zdCB0YWJzPWF3YWl0IGNocm9tZS50YWJzLnF1ZXJ5KHt1cmw6J2h0dHBzOi8vZ2VtaW5pLmdvb2dsZS5jb20vKid9KQogY29uc3QgcHJpb3I9dGFicy5maW5kKHQ9PnQuaWQ9PT1taW5lPy5pZCYmdC51cmw9PT1taW5lLnVybCkKIGNvbnN0IGNsYWltZWQ9bmV3IFNldChPYmplY3QuZW50cmllcyhtYXApLmZpbHRlcigoW2tleV0pPT5rZXkhPT1TdHJpbmcoc291cmNlVGFiSWQpKS5tYXAoKFssdmFsdWVdKT0+dmFsdWU/LmlkKSkKIGNvbnN0IGZyZWU9dGFicy5maWx0ZXIodD0+IWNsYWltZWQuaGFzKHQuaWQpKQogY29uc3QgdGFyZ2V0PXByaW9yfHwoZnJlZS5sZW5ndGg9PT0xP2ZyZWVbMF06ZnJlZS5maW5kKHQ9PnQuYWN0aXZlKSkKIGlmKCF0YXJnZXQpdGhyb3cgRXJyb3IoJ+ivt+aJk+W8gCBHZW1pbmkg5bm25L+d5oyB5LiA5Liq5qCH562+6aG15aSE5LqO5r+A5rS754q25oCB77yM5oiW5Y+q5L+d55WZ5LiA5Liq5pyq6KKr5YW25LuW57uD5Lmg5qCH562+6aG15Y2g55So55qE5a+56K+d44CCJykKIGNvbnN0IHRhYklkPXRhcmdldC5pZAogYXdhaXQgY2hyb21lLnRhYnMudXBkYXRlKHRhYklkLHthY3RpdmU6dHJ1ZX0pCiBjb25zdCBbZnJhbWVdPWF3YWl0IGNocm9tZS5zY3JpcHRpbmcuZXhlY3V0ZVNjcmlwdCh7dGFyZ2V0Ont0YWJJZH0sZnVuYzppbnRlcmFjdCxhcmdzOlt0ZXh0XX0pCiBpZighZnJhbWU/LnJlc3VsdCl0aHJvdyBFcnJvcign6aG16Z2i5bey5Y+Y5YyW77yM6K+35ZyoIEdlbWluaSDmn6XnnIvlj5HpgIHnirbmgIHjgIInKQogaWYoZnJhbWUucmVzdWx0LnRleHQpewogIGNvbnN0IHRhYj1hd2FpdCBjaHJvbWUudGFicy5nZXQodGFiSWQpCiAgY29uc3QgbmV4dD1hd2FpdCBiaW5kaW5ncygpCiAgbmV4dFtzb3VyY2VUYWJJZF09e2lkOnRhYklkLHVybDp0YWIudXJsfQogIGF3YWl0IGNocm9tZS5zdG9yYWdlLnNlc3Npb24uc2V0KHtwcmFjdGljZTpuZXh0fSkKIH0KIHJldHVybiBmcmFtZS5yZXN1bHQKfQphc3luYyBmdW5jdGlvbiBpbnRlcmFjdCh0ZXh0KXsKIGNvbnN0IHdhaXQ9bXM9Pm5ldyBQcm9taXNlKHI9PnNldFRpbWVvdXQocixtcykpCiBjb25zdCB2aXNpYmxlPXM9PkFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChzKSkuZmluZCh4PT54LmdldENsaWVudFJlY3RzKCkubGVuZ3RoKQogY29uc3Qgc3RvcD0oKT0+dmlzaWJsZSgnYnV0dG9uW2FyaWEtbGFiZWwqPSJTdG9wIiBpXSxidXR0b25bYXJpYS1sYWJlbCo9IuWBnOatoiJdLGJ1dHRvbi5zdG9wLWJ1dHRvbicpCiBjb25zdCBsYXN0PSgpPT5BcnJheS5mcm9tKGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ21vZGVsLXJlc3BvbnNlJykpLmF0KC0xKQogY29uc3QgcmVhZD0oKT0+e2NvbnN0IGVsPWxhc3QoKSxub2RlPWVsPy5xdWVyeVNlbGVjdG9yKCdtZXNzYWdlLWNvbnRlbnQnKXx8ZWw/LnF1ZXJ5U2VsZWN0b3IoJy5tYXJrZG93bicpO3JldHVybiAobm9kZT8udGV4dENvbnRlbnR8fCcnKS5yZXBsYWNlKC9cdTAwYTAvZywnICcpLnRyaW0oKX0KIGNvbnN0IGJveD12aXNpYmxlKCdyaWNoLXRleHRhcmVhIFtjb250ZW50ZWRpdGFibGU9dHJ1ZV0sLnFsLWVkaXRvcltjb250ZW50ZWRpdGFibGU9dHJ1ZV0nKQogaWYoIWJveHx8c3RvcCgpfHxib3guaW5uZXJUZXh0LnRyaW0oKXx8dmlzaWJsZSgnaW5wdXRbdHlwZT1maWxlXSArIC5hdHRhY2htZW50LXByZXZpZXcsdXBsb2FkZWQtZmlsZSxhdHRhY2htZW50LXByZXZpZXcnKSlyZXR1cm4ge2Vycm9yOifor7fnrYnlvoUgR2VtaW5pIOepuumXsu+8jOa4heepuui+k+WFpeahhuWPiumZhOS7tuWQjuWGjeivleOAgid9CiBjb25zdCBwcmV2PWxhc3QoKSxiZWZvcmU9cmVhZCgpCiBjb25zdCB3YW50SlNPTj0v5Y+q6L6T5Ye6W1xzXFNdKkpTT04vLnRlc3QodGV4dCkKIGNvbnN0IGNvbXBsZXRlPXM9PnsKICBjb25zdCBhPXMuaW5kZXhPZigneycpCiAgaWYoYTwwKXJldHVybiBmYWxzZQogIGZvcihsZXQgYj1zLmluZGV4T2YoJ30nLGErMSk7Yj49MDtiPXMuaW5kZXhPZignfScsYisxKSl7dHJ5e0pTT04ucGFyc2Uocy5zbGljZShhLGIrMSkpO3JldHVybiB0cnVlfWNhdGNoe319CiAgY29uc3QgcmVwYWlyZWQ9cy5zbGljZShhLHMubGFzdEluZGV4T2YoJ30nKSsxKS5yZXBsYWNlKAogICAvKCJbYS16QS1aXSsiXHMqOlxzKiIpKCg/OlxcW1xzXFNdfFteIlxcXXwiKD8hXHMqKD86LFxzKiJbYS16QS1aXSsiXHMqOnx9KSkpKj8pIig/PVxzKig/OixccyoiW2EtekEtWl0rIlxzKjp8fSkpL2csCiAgIChfLGtleSx2YWx1ZSk9PmtleSt2YWx1ZS5yZXBsYWNlKC8oXFxbXHNcU10pfFsiXHJcblx0XS9nLChjaGFyLGVzY2FwZWQpPT5lc2NhcGVkfHxKU09OLnN0cmluZ2lmeShjaGFyKS5zbGljZSgxLC0xKSkrJyInCiAgKQogIHRyeXtKU09OLnBhcnNlKHJlcGFpcmVkKTtyZXR1cm4gdHJ1ZX1jYXRjaHtyZXR1cm4gZmFsc2V9CiB9CiBmdW5jdGlvbiB3YXRjaCgpewogIHJldHVybiBuZXcgUHJvbWlzZShyZXNvbHZlPT57CiAgIGxldCB2YWx1ZT1yZWFkKCksc2luY2U9RGF0ZS5ub3coKSxkb25lPWZhbHNlLHRpbWVyPW51bGwKICAgY29uc3QgZmluaXNoPXI9PnsKICAgIGlmKGRvbmUpcmV0dXJuCiAgICBkb25lPXRydWUKICAgIG9icy5kaXNjb25uZWN0KCk7Y2xlYXJJbnRlcnZhbCh0aWNrKTtjbGVhclRpbWVvdXQoZ3VhcmQpO2NsZWFyVGltZW91dCh0aW1lcikKICAgIHJlc29sdmUocikKICAgfQogICBjb25zdCBjaGVjaz0oKT0+ewogICAgaWYoZG9uZSlyZXR1cm4KICAgIGNvbnN0IGN1cnJlbnQ9cmVhZCgpCiAgICBpZighY3VycmVudHx8Y3VycmVudCE9PXZhbHVlKXt2YWx1ZT1jdXJyZW50O3NpbmNlPURhdGUubm93KCk7cmV0dXJufQogICAgaWYoc3RvcCgpKXtzaW5jZT1EYXRlLm5vdygpO3JldHVybn0KICAgIGlmKGxhc3QoKT09PXByZXZ8fHZhbHVlPT09YmVmb3JlKXJldHVybgogICAgaWYod2FudEpTT04mJiFjb21wbGV0ZSh2YWx1ZSkpewogICAgIGlmKERhdGUubm93KCktc2luY2U+NDUwMDApZmluaXNoKHt0ZXh0OnZhbHVlfSkKICAgICByZXR1cm4KICAgIH0KICAgIGlmKERhdGUubm93KCktc2luY2U+NDAwMClmaW5pc2goe3RleHQ6dmFsdWV9KQogICB9CiAgIGNvbnN0IHNjaGVkdWxlPSgpPT57aWYoZG9uZSlyZXR1cm47Y2xlYXJUaW1lb3V0KHRpbWVyKTt0aW1lcj1zZXRUaW1lb3V0KGNoZWNrLDI1MCl9CiAgIGNvbnN0IG9icz1uZXcgTXV0YXRpb25PYnNlcnZlcihzY2hlZHVsZSkKICAgb2JzLm9ic2VydmUoZG9jdW1lbnQuYm9keSx7Y2hpbGRMaXN0OnRydWUsc3VidHJlZTp0cnVlLGNoYXJhY3RlckRhdGE6dHJ1ZX0pCiAgIGNvbnN0IHRpY2s9c2V0SW50ZXJ2YWwoY2hlY2ssMzAwMCkKICAgY29uc3QgZ3VhcmQ9c2V0VGltZW91dCgoKT0+ZmluaXNoKHtlcnJvcjon562J5b6F6LaF5pe277yINSDliIbpkp/vvInvvIzor7fmn6XnnIsgR2VtaW5pIOW5tuaJi+WKqOWvvOWFpe+8jOmBv+WFjemHjeWkjeWPkemAgeOAgid9KSwzMDAwMDApCiAgIGNoZWNrKCkKICB9KQogfQogYm94LmZvY3VzKCkKIGlmKCFkb2N1bWVudC5leGVjQ29tbWFuZCgnaW5zZXJ0VGV4dCcsZmFsc2UsdGV4dCkpcmV0dXJuIHtlcnJvcjon5peg5rOV6L6T5YWl77yM6K+35omL5Yqo57KY6LS044CCJ30KIGZvcihsZXQgaT0wO2k8MjU7aSsrKXsKICBhd2FpdCB3YWl0KDIwMCkKICBjb25zdCBzZW5kPXZpc2libGUoJ2J1dHRvbi5zZW5kLWJ1dHRvbixidXR0b25bYXJpYS1sYWJlbD0iU2VuZCBtZXNzYWdlIiBpXSxidXR0b25bYXJpYS1sYWJlbD0i5Y+R6YCB5raI5oGvIl0sYnV0dG9uW2FyaWEtbGFiZWw9IuWPkemAgSJdJykKICBpZighc2VuZHx8c2VuZC5kaXNhYmxlZHx8c2VuZC5nZXRBdHRyaWJ1dGUoJ2FyaWEtZGlzYWJsZWQnKT09PSd0cnVlJyljb250aW51ZQogIGlmKGJveC5pbm5lclRleHQucmVwbGFjZSgvXHMvZywnJykhPT10ZXh0LnJlcGxhY2UoL1xzL2csJycpKXJldHVybiB7ZXJyb3I6J+i+k+WFpeWGheWuueacieWPmOWMlu+8jOivt+ajgOafpeW5tuaJi+WKqOWPkemAgeOAgid9CiAgc2VuZC5jbGljaygpCiAgcmV0dXJuIGF3YWl0IHdhdGNoKCkKIH0KIHJldHVybiB7ZXJyb3I6J+acquaJvuWIsOWPkemAgeaMiemSru+8jOivt+WcqCBHZW1pbmkg5omL5Yqo5Y+R6YCB44CCJ30KfQo="}
+const crcTable=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})()
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function extFiles(){return Object.entries(extBundle).map(([name,b64])=>({name,bytes:Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0))}))}
+const extVerNeed=(()=>{try{return JSON.parse(atob(extBundle['manifest.json'])).version}catch{return ''}})()
+const extVerGot=()=>document.documentElement?.dataset?.geminiVer||''
+function verCmp(a,b){const x=String(a).split('.').map(v=>+v||0),y=String(b).split('.').map(v=>+v||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+const extOutdated=()=>location.host!==localHost&&bridged()&&extVerNeed&&verCmp(extVerGot(),extVerNeed)<0
+const SITE_REV='dev'
+async function siteStale(){
+ if(SITE_REV==='dev')return false
+ try{
+  const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'})
+  if(!r.ok)return false
+  const j=await r.json()
+  return !!j.rev&&j.rev!==SITE_REV
+ }catch{return false}
+}
+function zipStore(files){
+ const enc=new TextEncoder(),parts=[],central=[]
+ let offset=0
+ for(const f of files){
+  const name=enc.encode(f.name),crc=crc32(f.bytes),size=f.bytes.length
+  const local=new Uint8Array(30+name.length),dv=new DataView(local.buffer)
+  dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint32(14,crc,true);dv.setUint32(18,size,true);dv.setUint32(22,size,true);dv.setUint16(26,name.length,true)
+  local.set(name,30)
+  parts.push(local,f.bytes)
+  const cd=new Uint8Array(46+name.length),cv=new DataView(cd.buffer)
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint32(16,crc,true);cv.setUint32(20,size,true);cv.setUint32(24,size,true);cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true)
+  cd.set(name,46)
+  central.push(cd)
+  offset+=local.length+size
+ }
+ const cdSize=central.reduce((s,x)=>s+x.length,0)
+ const eocd=new Uint8Array(22),dv=new DataView(eocd.buffer)
+ dv.setUint32(0,0x06054b50,true);dv.setUint16(8,files.length,true);dv.setUint16(10,files.length,true);dv.setUint32(12,cdSize,true);dv.setUint32(16,offset,true)
+ return new Blob([...parts,...central,eocd],{type:'application/zip'})
+}
+function downloadExt(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(zipStore(extFiles()))
+ a.download='csa-gemini-extension.zip'
+ document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function saveExtToFolder(){
+ if(!window.showDirectoryPicker)return alert('当前浏览器不支持选择目录，请改用「下载扩展 zip」。')
+ let dir
+ try{dir=await showDirectoryPicker({mode:'readwrite'})}catch{return}
+ try{
+  const sub=await dir.getDirectoryHandle('csa-gemini-extension',{create:true})
+  for(const f of extFiles()){
+   const handle=await sub.getFileHandle(f.name,{create:true}),w=await handle.createWritable()
+   await w.write(f.bytes);await w.close()
+  }
+  alert('已写入 '+dir.name+'\\csa-gemini-extension（版本 '+extVerNeed+'，选择原有目录时同名文件会直接覆盖）。接下来：chrome://extensions → 找到 CodeDay Gemini → 点「重新加载」↻（首次安装则开启开发者模式后点「加载已解压的扩展程序」选择该文件夹）→ 回到本站刷新。')
+ }catch(e){alert('写入失败：'+(e?.message||e))}
+}
+function extNotice(){
+ if(location.host===localHost)return ''
+ if(extOutdated())return `<section class="setup"><h3>扩展版本需要更新</h3>
+ <p><small>当前安装的 CodeDay Gemini 扩展版本为 ${extVerGot()||'未知'}，本站需要 ${extVerNeed}。请重新获取扩展文件并覆盖安装：保存到原来那个目录即可，同名文件会直接覆盖；然后在 chrome://extensions 点该扩展的「重新加载」↻，回到本站刷新。</small></p>
+ <div class="row"><button class="primary" onclick="downloadExt()">下载扩展 zip</button><button onclick="saveExtToFolder()">保存到指定文件夹（同名直接覆盖）</button><button onclick="showSetupGuide()">查看更新步骤</button></div></section>`
+ if(bridged())return ''
+ return `<section class="setup"><h3>启用自动出题与评分</h3>
+ <p><small>本站的自动出题与评分由本机 Chrome 扩展驱动：扩展在你已登录的 Gemini 网页版里代为发送与读取回复，答题数据只保存在本机浏览器。</small></p>
+ <div class="row"><button class="primary" onclick="downloadExt()">下载扩展 zip</button><button onclick="saveExtToFolder()">保存到指定文件夹</button><button onclick="showSetupGuide()">查看安装步骤</button></div>
+ <small>安装：解压或保存后打开 chrome://extensions → 开启开发者模式 → 加载已解压的扩展程序 → 选择扩展文件夹 → 回到本站刷新。</small></section>`
+}
+const setupFlag='csa.setupSeen'
+function setupSeen(){try{return !!localStorage.getItem(setupFlag)}catch{return true}}
+function markSetupSeen(){try{localStorage.setItem(setupFlag,'1')}catch{}}
+function closeSetupGuide(){
+ markSetupSeen()
+ document.getElementById('setupModal')?.remove()
+}
+function showSetupGuide(){
+ if(location.host===localHost||(bridged()&&!extOutdated()))return
+ if(document.getElementById('setupModal'))return
+ const upd=extOutdated()
+ const el=document.createElement('div')
+ el.id='setupModal'
+ el.className='modal'
+ el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+ <div class="row spread"><h3 id="setupTitle" style="margin:0">${upd?'扩展更新：升级 CodeDay Gemini 到 '+extVerNeed:'首次使用：安装 CodeDay Gemini 扩展'}</h3><button onclick="closeSetupGuide()">关闭</button></div>
+ <p style="margin:12px 0 0"><small>${upd?'检测到你安装的扩展版本为 '+(extVerGot()||'未知')+'，低于本站要求的 '+extVerNeed+'。旧版本可能缺少回复检测或版本上报能力，请按下面步骤覆盖更新。':'本站的自动出题与评分由本机 Chrome 扩展驱动。扩展会在你已登录的 Gemini 网页版里代为发送题目、读取回复；答题记录只保存在本机浏览器，不会上传到服务器。'}</small></p>
+ <ol class="steps">
+  <li>点下面的按钮下载扩展压缩包，或直接写入你选择的文件夹${upd?'（选原来那个目录即可，同名文件直接覆盖）':''}。</li>
+  <li>${upd?'打开 <code>chrome://extensions</code>，找到 CodeDay Gemini，点卡片上的「重新加载」↻。':'解压后打开 <code>chrome://extensions</code>，开启右上角「开发者模式」。'}</li>
+  <li>${upd?'确认卡片上的版本号显示为 <code>'+extVerNeed+'</code>。':'点「加载已解压的扩展程序」，选择包含 <code>manifest.json</code> 的那个文件夹（版本应为 <code>'+extVerNeed+'</code>）。'}</li>
+  <li>在同一个 Chrome 里登录 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 网页版 ↗</a>，保持一个对话标签页打开（新建或已有的都可以）。</li>
+  <li>回到本站，点「我已更新，重新检测」或刷新页面；版本校验通过后本提示自动消失。</li>
+ </ol>
+ <div class="row"><button class="primary" onclick="downloadExt()">下载扩展 zip</button><button onclick="saveExtToFolder()">保存到指定文件夹</button></div>
+ <div class="row" style="margin-top:12px"><button class="primary" onclick="location.reload()">${upd?'我已更新，重新检测':'我已安装，重新检测'}</button><button onclick="closeSetupGuide()">${upd?'暂不更新':'稍后再装'}</button></div>
+ <small>Chrome 会提示该扩展可读取和更改 gemini.google.com 上的数据，这是驱动 Gemini 页面所必需的权限。</small></div>`
+ document.body.appendChild(el)
+}
+function gemPanel(){
+const ext=location.host!==localHost&&!bridged()
+const row=`<div class="row"><button onclick="backgroundGem(0)" ${ext?'disabled':''}>Gemini出题</button><button class="primary" onclick="backgroundGem(1)" ${m&&!draft||ext?'disabled':''}>提交答案</button><small id="backgroundStatus" role="status">${ext?'未检测到 CodeDay Gemini 扩展，请先下载安装后刷新页面。':extOutdated()?'扩展版本过低（'+(extVerGot()||'未知')+'，需 '+extVerNeed+'），出题与评分可能异常，建议更新。':''}</small>${ext?'<button onclick="downloadExt()">下载扩展</button>':extOutdated()?'<button onclick="showSetupGuide()">更新扩展</button>':''}</div>
+<small>提交后，Gemini 会自动评分、分析错因，结果将保存到答题历史。${location.host===localHost?'':'需在本机 Chrome 加载 CodeDay Gemini 扩展，并保持一个 Gemini 对话标签页（新建或已有的对话都可以）。'}</small>`
+return `${row}
+<details style="margin-top:18px"><summary style="cursor:pointer;color:#5947da">备用方式 · 扩展与手动导入</summary>
+${typeof sessionStorage!=='undefined'&&sessionStorage.lastGem?'<pre>'+esc(sessionStorage.lastGem)+'</pre>':''}
+<div class="row">${location.host===localHost&&bridged()?`${done?'':'<button class="primary" onclick="sendGem(0)">Gemini 出题</button>'}<button onclick="sendGem(1)" ${m&&!draft?'disabled':''}>评分与错因分析</button>`:''}</div>
+<p>复制提示，在 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 网页版 ↗</a> 发送，再粘贴回复。请勿包含个人信息。</p>
+<button onclick="copyGem(this,generatePrompt())">复制出题提示 · ${label}</button>
+<textarea style="color:inherit;background:#f5f6fb;min-height:90px" id="gem" placeholder="粘贴完整题目 JSON，导入将替换当前练习"></textarea>
+<button onclick="importGem()">导入新题</button> <small id="issue"></small><hr>
+<button onclick="copyGem(this,promptText())" ${m&&!draft?'disabled':''}>复制评分与错因分析提示</button>
+<textarea style="color:inherit;background:#f5f6fb;min-height:110px" id="analysisBox" placeholder="粘贴评分与错因分析，确认保存时将随作答一起记录" oninput="feedback=this.value;$('feedback').textContent=feedback">${esc(feedback)}</textarea></details>`
+}
+async function copyGem(b,text){
+try{await navigator.clipboard.writeText(text);b.textContent='已复制，再次点击可更新'}catch{window.prompt('请手动复制',text)}
+}
+function generatePrompt(target=i,format=m){
+let reasons=log.filter(h=>h.i===target&&h.ok===false).slice(0,4).map(h=>h.reason)
+const used=[...new Set([scene,...log.map(h=>h.scene)].filter(Boolean))].slice(0,10)
+return '请出一道原创 AP CSA Java '+(format?'MCQ':'FRQ')+'，考点为'+topics[target][1]+'，题目必须覆盖该模块对应的 AP CSA 考点要求。题干主题与现实情境由你自行随机选择，要保证每次出题的题材随机、不要反复集中在同一类领域；以下场景此前已经用过，必须回避：'+(used.join('、')||'暂无')+'。近期错因：'+(reasons.join('、')||'暂无')+'。针对近期错因设计变式，题目必须独立完整。英文题干，中文解析。question 先简述背景，再给出必要的 Java 代码，最后分段写任务。代码必须放在三个反引号加 java 的围栏中，按行缩进，保留换行，禁止将类定义写成一行。多问用 (a) (b) 各自另起一段。行内变量用反引号。starter 只放可编辑的 Java 骨架，保留换行和缩进。只输出合法 JSON，换行需转义。结构为'+JSON.stringify(format?{question:'完整题干及代码',options:['选项1','选项2','选项3','选项4'],correct:0,scene:'英文短词概括本题现实情境，如 parking meter',tip:'中文解析'}:{question:'完整题干及要求',starter:'Java 代码骨架',answer:'完整 Java 实现',scene:'英文短词概括本题现实情境，如 parking meter',tip:'中文解析及逐项评分细则'})+(format?' correct 为唯一正确选项的从0开始的整数下标。':'')
+}
+function parseLooseJSON(text){
+ const start=text.indexOf('{')
+ if(start<0)throw Error('JSON 格式错误')
+ for(let end=text.indexOf('}',start+1);end>=0;end=text.indexOf('}',end+1)){
+  try{return JSON.parse(text.slice(start,end+1))}catch{}
+ }
+ const repaired=text.slice(start,text.lastIndexOf('}')+1).replace(
+  /("[a-zA-Z]+"\s*:\s*")((?:\\[\s\S]|[^"\\]|"(?!\s*(?:,\s*"[a-zA-Z]+"\s*:|})))*?)"(?=\s*(?:,\s*"[a-zA-Z]+"\s*:|}))/g,
+  (_,key,value)=>key+value.replace(/(\\[\s\S])|["\r\n\t]/g,(char,escaped)=>escaped||JSON.stringify(char).slice(1,-1))+'"'
+ )
+ return JSON.parse(repaired)
+}
+function verifyPrompt(q,op){
+return '请以考生身份独立解答下面这道 AP CSA 选择题，禁止参考我提供的参考答案。只输出合法 JSON，不加 Markdown，结构为'+JSON.stringify({agree:true,chosen:0,note:'一句话说明所选答案的依据'})+'。agree 表示你的独立答案与参考答案是否一致，chosen 为你独立选出的从0开始的选项下标。题目：'+q.question+'\n选项：'+JSON.stringify(op)+'\n参考答案下标：'+q.correct
+}
+function parseQuestion(raw){
+ const obj=parseLooseJSON(raw)
+ if(obj&&typeof obj==='object'&&obj.question)return obj
+ throw Error('JSON 格式错误')
+}
+function importGem(target=i,step=n,format=m,selected=mode,source){
+try{
+let raw=(source??$('gem').value).trim(),g=parseQuestion(raw)
+let valid=x=>typeof x==='string'&&x.trim().length>0
+if(![g.question,g.tip].every(valid))throw Error()
+if(format){
+if(Array.isArray(g.options))g.options=g.options.map(x=>typeof x==='number'?String(x):x)
+if(!Array.isArray(g.options)||g.options.length!==4||!g.options.every(valid)||new Set(g.options.map(x=>x.trim())).size!==4||!Number.isInteger(g.correct)||g.correct<0||g.correct>3)throw Error()
+opts=g.options;answer=opts[g.correct];code=g.question;draft=''
+}else{
+if(![g.starter,g.answer].every(valid))throw Error()
+task=g.question;draft=formatJava(g.starter);answer=formatJava(g.answer)
+}
+mode=selected;m=format;i=target;n=step;u=topics[i][0];label=topics[i][1];scene=typeof g.scene==='string'?g.scene.trim():''
+resetAttempt();title='Gemini · '+label;tip=g.tip;feedback='';done=false;page(0);return true
+}catch{if($('issue'))$('issue').textContent='格式有误，请复制完整 JSON 并检查字段。'}
+}
+function promptText(){
+return '请用中文按 AP CSA 模拟评分细则逐项打分，给出总分、主要错因（概念不清、边界遗漏、语法错误、逻辑错误、审题疏忽或其他）、反例和强化建议。接受等价解，独立检查参考答案。'+JSON.stringify({题目:m?code:task,选项:m?opts:undefined,参考:answer,解析:tip,作答:draft})
+}
+
+async function copyPrompt(b){await navigator.clipboard.writeText(promptText());b.textContent='已复制'}
+async function ask(b){let current=promptText();b.disabled=true;b.textContent='批改中…';let result=await fetch('/review',{method:'POST',body:current}).then(r=>r.text()).catch(()=>'网络异常');if(current===promptText()){feedback=result;if($('feedback'))$('feedback').textContent=result}b.disabled=false;b.textContent='GPT 批改'}
+if(typeof window!=='undefined')(async()=>{log=await loadHistory();page(3);if(extOutdated()||!setupSeen())showSetupGuide()})()
+</script></html>
+
+
+
+
+
+
+

@@ -1,0 +1,7 @@
+{
+ "manifest_version":3,"name":"CodeDay Gemini","version":"2.1",
+ "permissions":["scripting","storage"],
+ "host_permissions":["https://gemini.google.com/*"],
+ "background":{"service_worker":"worker.js"},
+ "content_scripts":[{"matches":["http://127.0.0.1/*","https://37pie00gizh7i83dwnj.traesite.cn/*"],"run_at":"document_start","js":["bridge.js"]}]
+}
