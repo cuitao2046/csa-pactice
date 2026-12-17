@@ -50,13 +50,18 @@ async function interact(text){
  const read=()=>{const el=last(),node=el?.querySelector('message-content')||el?.querySelector('.markdown');return (node?.textContent||'').replace(/\u00a0/g,' ').trim()}
  const box=visible('rich-textarea [contenteditable=true],.ql-editor[contenteditable=true]')
  if(!box||stop()||box.innerText.trim()||visible('input[type=file] + .attachment-preview,uploaded-file,attachment-preview'))return {error:'请等待 Gemini 空闲，清空输入框及附件后再试。'}
- const prev=last(),before=read()
+ const prev=last()
  const wantJSON=/只输出[\s\S]*JSON/.test(text)
  const complete=s=>{
-  const a=s.indexOf('{')
-  if(a<0)return false
-  for(let b=s.indexOf('}',a+1);b>=0;b=s.indexOf('}',b+1)){try{JSON.parse(s.slice(a,b+1));return true}catch{}}
-  const repaired=s.slice(a,s.lastIndexOf('}')+1).replace(
+  const src=s.replace(/[“”]([A-Za-z_][A-Za-z0-9_]*)[“”]\s*:/g,'"$1":').replace(/:\s*[“]([^”\n]*)[”]/g,':"$1"')
+  for(let a=src.indexOf('{');a>=0;a=src.indexOf('{',a+1)){
+   for(let b=src.indexOf('}',a+1);b>=0;b=src.indexOf('}',b+1)){
+    try{JSON.parse(src.slice(a,b+1));return true}catch{}
+   }
+  }
+  const first=src.indexOf('{'),lastEnd=src.lastIndexOf('}')
+  if(first<0||lastEnd<=first)return false
+  const repaired=src.slice(first,lastEnd+1).replace(
    /("[a-zA-Z]+"\s*:\s*")((?:\\[\s\S]|[^"\\]|"(?!\s*(?:,\s*"[a-zA-Z]+"\s*:|})))*?)"(?=\s*(?:,\s*"[a-zA-Z]+"\s*:|}))/g,
    (_,key,value)=>key+value.replace(/(\\[\s\S])|["\r\n\t]/g,(char,escaped)=>escaped||JSON.stringify(char).slice(1,-1))+'"'
   )
@@ -76,7 +81,7 @@ async function interact(text){
     const current=read()
     if(!current||current!==value){value=current;since=Date.now();return}
     if(stop()){since=Date.now();return}
-    if(last()===prev||value===before)return
+    if(last()===prev)return
     if(wantJSON&&!complete(value)){
      if(Date.now()-since>45000)finish({text:value})
      return

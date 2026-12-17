@@ -1,5 +1,5 @@
 {
- "manifest_version":3,"name":"CodeDay Gemini","version":"2.1",
+ "manifest_version":3,"name":"CodeDay Gemini","version":"2.2",
  "permissions":["scripting","storage"],
  "host_permissions":["https://gemini.google.com/*"],
  "background":{"service_worker":"worker.js"},
